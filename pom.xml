@@ -8,12 +8,12 @@
 		<version>3.2.4</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.vehiculos</groupId>
-	<artifactId>VehiculosRest</artifactId>
+	<groupId>com.usuarios</groupId>
+	<artifactId>UsuariosRest</artifactId>
 	<version>1.0</version>
 	<packaging>war</packaging>
-	<name>VehiculosRest</name>
-	<description>Demo project for Spring Boot</description>
+	<name>UsuariosRest</name>
+	<description>Servicio REST de gestión de usuarios - Municipalidad de La Florida</description>
 	<properties>
 		<java.version>17</java.version>
 	</properties>
@@ -60,7 +60,7 @@
 	</dependencies>
 
 	<build>
-		<finalName>vehiculosBuild</finalName>
+		<finalName>usuariosBuild</finalName>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>

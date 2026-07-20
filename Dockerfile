@@ -1,6 +1,6 @@
 FROM tomcat:10.1.23-jre21
-MAINTAINER admin_sucursal
+MAINTAINER admin_municipalidad
 EXPOSE 8080
-COPY target/vehiculosBuild.war  /usr/local/tomcat/webapps/vehiculosBuild.war 
+COPY target/usuariosBuild.war  /usr/local/tomcat/webapps/usuariosBuild.war
 
 

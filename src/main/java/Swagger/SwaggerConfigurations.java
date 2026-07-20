@@ -16,8 +16,8 @@ public class SwaggerConfigurations {
     public OpenAPI api() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("API Vehículos")
-                        .description("Documentación de la API REST de Vehículos")
+                        .title("API Usuarios")
+                        .description("Documentación de la API REST de Usuarios - Municipalidad de La Florida")
                         .version("1.0"));
     }
 }

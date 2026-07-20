@@ -1,10 +1,10 @@
-package com.vehiculos.VehiculosRest;
+package com.usuarios.UsuariosRest;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class VehiculosRestApplicationTests {
+class UsuariosRestApplicationTests {
 
 	@Test
 	void contextLoads() {

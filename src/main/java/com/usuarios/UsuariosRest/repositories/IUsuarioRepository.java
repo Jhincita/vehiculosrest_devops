@@ -2,15 +2,15 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
  */
-package com.vehiculos.VehiculosRest.repositories;
+package com.usuarios.UsuariosRest.repositories;
 
-import com.vehiculos.VehiculosRest.models.VehiculoModel;
+import com.usuarios.UsuariosRest.models.UsuarioModel;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
  *
  * @author Villacura
  */
-public interface IVehiculoRepository extends JpaRepository<VehiculoModel,Long>{
-    
+public interface IUsuarioRepository extends JpaRepository<UsuarioModel,Long>{
+
 }
