@@ -1,8 +1,8 @@
-package com.vehiculos.VehiculosRest.controllers;
+package com.usuarios.UsuariosRest.controllers;
 
-import com.vehiculos.VehiculosRest.models.VehiculoModel;
-import com.vehiculos.VehiculosRest.services.VehiculoService;
-import com.vehiculos.VehiculosRest.services.VehiculoService.UserNotFoundException;
+import com.usuarios.UsuariosRest.models.UsuarioModel;
+import com.usuarios.UsuariosRest.services.UsuarioService;
+import com.usuarios.UsuariosRest.services.UsuarioService.UserNotFoundException;
 import java.util.ArrayList;
 import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,49 +18,49 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/vehiculos")
-public class VehiculoController {
+@RequestMapping("/usuarios")
+public class UsuarioController {
 
     @Autowired
-    private VehiculoService vehiculoService;
+    private UsuarioService usuarioService;
 
-    // GET - List all vehicles
+    // GET - List all users
     @GetMapping
-    public ArrayList<VehiculoModel> getAutos(){
-        return this.vehiculoService.getVehiculos();
+    public ArrayList<UsuarioModel> getUsuarios(){
+        return this.usuarioService.getUsuarios();
     }
 
-    // GET - Get one vehicle by ID
+    // GET - Get one user by ID
     @GetMapping("/{id}")
-    public ResponseEntity<?> getVehicleById(@PathVariable Long id){
+    public ResponseEntity<?> getUsuarioById(@PathVariable Long id){
         try {
-            Optional<VehiculoModel> vehicle = vehiculoService.getbyId(id);
-            if (vehicle.isPresent()) {
-                return ResponseEntity.ok(vehicle.get());
+            Optional<UsuarioModel> usuario = usuarioService.getbyId(id);
+            if (usuario.isPresent()) {
+                return ResponseEntity.ok(usuario.get());
             } else {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Vehicle not found");
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
             }
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(e.getMessage());
         }
     }
 
-    // POST - Create new vehicle
+    // POST - Create new user
     @PostMapping
-    public ResponseEntity<VehiculoModel> createVehicle(@RequestBody VehiculoModel vehicle){
+    public ResponseEntity<UsuarioModel> createUsuario(@RequestBody UsuarioModel usuario){
         try {
-            VehiculoModel created = vehiculoService.saveAuto(vehicle);
+            UsuarioModel created = usuarioService.saveUsuario(usuario);
             return ResponseEntity.status(HttpStatus.CREATED).body(created);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
     }
 
-    // PUT - Update vehicle by ID
+    // PUT - Update user by ID
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateVehicle(@PathVariable Long id, @RequestBody VehiculoModel vehicle){
+    public ResponseEntity<?> updateUsuario(@PathVariable Long id, @RequestBody UsuarioModel usuario){
         try {
-            VehiculoModel updated = vehiculoService.updateById(vehicle, id);
+            UsuarioModel updated = usuarioService.updateById(usuario, id);
             return ResponseEntity.ok(updated);
         } catch (UserNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
@@ -69,12 +69,12 @@ public class VehiculoController {
         }
     }
 
-    // DELETE - Delete vehicle by ID
+    // DELETE - Delete user by ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteVehicle(@PathVariable Long id){
+    public ResponseEntity<?> deleteUsuario(@PathVariable Long id){
         try {
-            vehiculoService.deleteAuto(id);
-            return ResponseEntity.ok("Vehicle deleted successfully");
+            usuarioService.deleteUsuario(id);
+            return ResponseEntity.ok("User deleted successfully");
         } catch (UserNotFoundException e) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
         } catch (Exception e) {
